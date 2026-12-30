@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9f2e1"><meta name="description" content="跨電影、劇集、動畫與漫畫的非官方漫威多元宇宙知識圖譜。"><title>Multiverse Atlas｜漫威宇宙百科</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="#home"><div class="mark"><i></i><i></i><i></i></div><div><strong>MULTIVERSE</strong><span>ATLAS</span></div></a>
+<div class="side-caption">宇宙檔案館</div>
+<nav id="nav">
+<a href="#home" data-page="home"><span class="navico">◈</span>探索總覽</a>
+<a href="#timeline" data-page="timeline"><span class="navico">≡</span>時間線與作品</a>
+<a href="#earths" data-page="earths"><span class="navico">◎</span>地球編號圖鑑</a>
+<a href="#people" data-page="people"><span class="navico">♙</span>人物百科</a>
+<a href="#relations" data-page="relations"><span class="navico">⌘</span>人物關係圖譜</a>
+<a href="#variants" data-page="variants"><span class="navico">⧉</span>角色變體</a>
+<a href="#settings" data-page="settings"><span class="navico">◉</span>世界設定百科</a>
+<a href="#power" data-page="power"><span class="navico">ϟ</span>戰力分級</a>
+</nav>
+<div class="side-caption">資料管理</div>
+<nav><a href="#saved" data-page="saved"><span class="navico">☆</span>我的收藏</a><a href="#guide" data-page="guide"><span class="navico">ⓘ</span>觀念與參考資料</a></nav>
+<div class="sidefoot"><div class="small-orb"></div><div>非官方粉絲知識庫<small>繁體中文 · 初始資料集</small></div></div>
+</aside>
+<div class="shell">
+<header class="topbar"><button id="menu" class="menu" aria-label="開啟選單">☰</button><div class="crumb" id="crumb">宇宙檔案館 / 探索總覽</div><button class="search-btn" id="searchBtn"><span>⌕</span> 搜尋角色、作品、設定、Earth <kbd>⌘ K</kbd></button><button class="lang-toggle" id="langToggle" onclick="setLanguage()" aria-label="切換為英文">EN</button><button class="top-save" aria-label="我的收藏" onclick="location.hash='saved'">☆ <span id="favCount">0</span></button></header>
+<main id="main" tabindex="-1"></main>
+<footer>Multiverse Atlas · 非官方漫威粉絲知識庫。漫威相關角色與名稱屬各自權利人。<br>資料持續整理中，跨媒體設定與戰力分級皆標示其適用範圍。</footer>
+</div>
+<dialog id="detail"><button class="x" aria-label="關閉" onclick="closeDetail()">×</button><div id="detailBody"></div></dialog>
+<dialog id="searchDialog"><div class="search-head"><span>⌕</span><input id="globalSearch" placeholder="例如：洛基、Earth-616、鳳凰之力..." autocomplete="off"><button class="x-inline" aria-label="關閉搜尋" onclick="document.querySelector('#searchDialog').close()">×</button></div><div id="globalResults"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="data.js"></script><script src="settings.js"></script><script src="profiles.js"></script><script src="translations.js"></script><script src="i18n.js"></script><script src="app.js"></script>
+</body></html>
