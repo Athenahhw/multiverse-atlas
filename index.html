@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9f2e1"><meta name="description" content="跨電影、劇集、動畫與漫畫的非官方漫威多元宇宙知識圖譜。"><title>Multiverse Atlas｜漫威宇宙百科</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9f2e1"><meta name="description" content="跨電影、劇集、動畫與漫畫的非官方漫威多元宇宙知識圖譜。"><title>Multiverse Atlas｜漫威宇宙百科</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="live-updates.css"></head>
 <body>
 <aside class="sidebar">
 <a class="brand" href="#home"><div class="mark"><i></i><i></i><i></i></div><div><strong>MULTIVERSE</strong><span>ATLAS</span></div></a>
@@ -14,6 +14,7 @@
 <a href="#variants" data-page="variants"><span class="navico">⧉</span>角色變體</a>
 <a href="#settings" data-page="settings"><span class="navico">◉</span>世界設定百科</a>
 <a href="#power" data-page="power"><span class="navico">ϟ</span>戰力分級</a>
+<a href="#updates" data-page="updates"><span class="navico">▤</span>每日更新</a>
 </nav>
 <div class="side-caption">資料管理</div>
 <nav><a href="#saved" data-page="saved"><span class="navico">☆</span>我的收藏</a><a href="#guide" data-page="guide"><span class="navico">ⓘ</span>觀念與參考資料</a></nav>
@@ -27,5 +28,5 @@
 <dialog id="detail"><button class="x" aria-label="關閉" onclick="closeDetail()">×</button><div id="detailBody"></div></dialog>
 <dialog id="searchDialog"><div class="search-head"><span>⌕</span><input id="globalSearch" placeholder="例如：洛基、Earth-616、鳳凰之力..." autocomplete="off"><button class="x-inline" aria-label="關閉搜尋" onclick="document.querySelector('#searchDialog').close()">×</button></div><div id="globalResults"></div></dialog>
 <div id="toast" role="status"></div>
-<script src="data.js"></script><script src="settings.js"></script><script src="profiles.js"></script><script src="translations.js"></script><script src="i18n.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="settings.js"></script><script src="profiles.js"></script><script src="translations.js"></script><script src="i18n.js"></script><script src="generated/atlas-updates.js"></script><script src="live-updates.js"></script><script src="app.js"></script>
 </body></html>

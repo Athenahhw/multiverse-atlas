@@ -1,0 +1,66 @@
+name: Marvel daily updates and Pages
+on:
+  schedule:
+    # 08:17 Taiwan time (UTC+8), every day
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: marvel-atlas-pages
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test updater
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Fetch and merge sources
+        run: python3 scripts/sync_marvel.py
+      - name: Persist generated snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generated/atlas-updates.json generated/atlas-updates.js
+          if git diff --cached --quiet; then
+            echo "No generated data changes"
+          else
+            git commit -m "chore: sync Marvel discovery snapshot"
+            git push origin HEAD:main
+          fi
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Build public artifact
+        run: python3 scripts/build_pages.py
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

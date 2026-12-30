@@ -1,0 +1,13 @@
+.sync-status{border:var(--line);background:var(--panel);box-shadow:3px 3px 0 var(--ink);margin:22px 0}
+.sync-st-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:13px 16px;background:var(--yellow);border-bottom:2px solid var(--ink);font-weight:800}
+.sync-providers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.sync-providers>div{min-width:0;padding:12px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--ink)}
+.sync-providers>div:last-child{border-right:0}.sync-providers strong{font-size:14px;overflow-wrap:anywhere}
+.sync-state{font-size:13px;font-weight:800}.sync-state.success{color:#225d39}.sync-state.error{color:#a6232b}.sync-state.pending{color:var(--muted)}
+.sync-providers small,.sync-card small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.sync-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.sync-card{padding:16px;background:var(--panel);border:var(--line);border-top:5px solid var(--blue);box-shadow:3px 3px 0 var(--ink);min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.sync-card:nth-child(3n+2){border-top-color:var(--red)}.sync-card:nth-child(3n+3){border-top-color:var(--yellow)}
+.sync-card .tags{margin:0}.sync-card h3{font-size:18px;line-height:1.4;margin:12px 0 5px;overflow-wrap:anywhere}.sync-card p{font-size:15px;margin:10px 0;color:var(--text);overflow-wrap:anywhere}.sync-meta{font-size:13px;font-weight:700;margin-top:auto;padding-top:8px;color:var(--blue);overflow-wrap:anywhere}.sync-card .directory-link{margin-top:12px;font-size:13px;align-self:flex-start}.sync-filter .tabs button{margin-bottom:4px}#syncResults{scroll-margin-top:85px}.notice a{text-decoration:underline;color:var(--blue);font-weight:700}
+@media(max-width:1200px){.sync-providers{grid-template-columns:repeat(3,minmax(0,1fr))}.sync-providers>div{border:1px solid var(--border)}.sync-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sync-providers{grid-template-columns:repeat(2,minmax(0,1fr))}.sync-grid{grid-template-columns:1fr}.sync-filter select{width:100%}}

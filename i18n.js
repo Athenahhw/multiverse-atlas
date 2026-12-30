@@ -13,6 +13,7 @@ const UI=Object.fromEntries(`宇宙檔案館|Multiverse Archive
 觀念與參考資料|Guide & Sources
 資料管理|Library
 非官方粉絲知識庫|Unofficial fan encyclopedia
+每日更新|Daily updates
 非官方漫威粉絲知識庫。|Unofficial Marvel fan encyclopedia. 
 多元宇宙示意圖|Multiverse illustration
 系列期數索引|Series and issue index
