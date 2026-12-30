@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T09:32:30+00:00",
+  "checked_at": "2026-12-30T09:33:33+00:00",
   "records": [
     {
       "category": "characters",
@@ -32181,39 +32181,39 @@
   "sources": {
     "marvel-rss": {
       "added": 0,
-      "checked_at": "2026-12-30T09:32:30+00:00",
+      "checked_at": "2026-12-30T09:33:33+00:00",
       "error": "HTTP 403",
       "status": "error",
       "updated": 0
     },
     "wikidata-characters": {
       "added": 0,
-      "checked_at": "2026-12-30T09:32:30+00:00",
-      "last_success": "2026-12-30T09:32:30+00:00",
+      "checked_at": "2026-12-30T09:33:33+00:00",
+      "last_success": "2026-12-30T09:33:33+00:00",
       "received": 473,
       "status": "ok",
       "updated": 0
     },
     "wikidata-comics": {
       "added": 0,
-      "checked_at": "2026-12-30T09:32:30+00:00",
-      "last_success": "2026-12-30T09:32:30+00:00",
+      "checked_at": "2026-12-30T09:33:33+00:00",
+      "last_success": "2026-12-30T09:33:33+00:00",
       "received": 1553,
       "status": "ok",
       "updated": 0
     },
     "wikidata-movies": {
       "added": 0,
-      "checked_at": "2026-12-30T09:32:30+00:00",
-      "last_success": "2026-12-30T09:32:30+00:00",
+      "checked_at": "2026-12-30T09:33:33+00:00",
+      "last_success": "2026-12-30T09:33:33+00:00",
       "received": 77,
       "status": "ok",
       "updated": 0
     },
     "wikidata-tv": {
       "added": 0,
-      "checked_at": "2026-12-30T09:32:30+00:00",
-      "last_success": "2026-12-30T09:32:30+00:00",
+      "checked_at": "2026-12-30T09:33:33+00:00",
+      "last_success": "2026-12-30T09:33:33+00:00",
       "received": 42,
       "status": "ok",
       "updated": 0
