@@ -1,104 +1,254 @@
 # Multiverse Atlas | 漫威多元宇宙百科
 
-An unofficial, bilingual fan-built reference for the Marvel multiverse across films, TV series, animation, and comics. The interface takes inspiration from vintage American superhero comic printing: bold ink borders, halftone details, primary colors, and an original cosmic illustration.
+An unofficial, bilingual knowledge atlas for exploring the Marvel multiverse across films, television, animation, and comics. Built as a responsive static web application with a curated knowledge base and a GitHub Actions pipeline for daily discovery and deployment.
 
-這是一個**非官方漫威粉絲百科**，將電影、劇集、What If...? 動畫及漫畫的角色、世界、時間線與設定整理為可檢索的知識庫。介面採繁體中文與英文切換。
+**[Live website](https://athenahhw.github.io/multiverse-atlas/)** · **[Daily updates](https://athenahhw.github.io/multiverse-atlas/#updates)** · **[Workflow runs](https://github.com/Athenahhw/multiverse-atlas/actions)**
+
+![Original comic-inspired multiverse illustration](comic-multiverse.webp)
+
+Multiverse Atlas brings fragmented information about characters, alternate realities, timelines, and cosmic lore into one searchable reference. Its visual identity draws on vintage American superhero comic printing, with bold ink borders, halftone details, and an original cosmic illustration.
+
+本專案為非官方漫威粉絲百科，整合電影、劇集、What If...? 動畫與漫畫的角色、宇宙、時間線、變體、戰力和世界觀，支援繁體中文及英文切換。每日資料探索流程可追蹤新公告與資料變動，並透過 GitHub Actions 部署網站。
 
 ## Features
 
-- Character encyclopedia with biographies, abilities, affiliations, aliases, appearances and reading references
-- Multiverse atlas with Earth designations and distinct continuities
-- Film, television, animated and comic-event timelines
-- Interactive character relationship network
-- Alternate-universe counterparts, alternate identities, mantles and power states
-- Editorial power tiers and side-by-side version comparison
-- Cosmic lore, locations, artifacts, organizations and species
-- Global search, filters, pagination and browser-local favorites/reading progress
-- Traditional Chinese / English language switch, remembered on the current browser
-- Responsive, original comic-book-inspired design
+- **Character encyclopedia** — biographies, abilities, aliases, affiliations, appearances, and reading references.
+- **Multiverse atlas** — numbered Earths, alternate realities, realms, and distinct continuities.
+- **Timelines** — films, television, animated stories, and major comic events.
+- **Character relationships** — interactive relationship network.
+- **Variants and comparisons** — alternate identities, counterparts, mantles, and power states.
+- **Power tiers** — editorial rankings and side-by-side comparisons, with unassessed versions kept separate.
+- **Worldbuilding** — cosmic entities, organizations, species, artifacts, and locations.
+- **Daily discovery** — source-linked updates for films, television, comics, characters, and official announcements.
+- **Bilingual interface** — Traditional Chinese and English, with remembered language preferences.
+- **Search and personalization** — filtering, pagination, favorites, and local reading/viewing progress.
 
 ## Data coverage
 
-Snapshot exported on **2026-12-30**.
+The curated corpus was exported on **2026-12-30**. These are baseline counts, not live totals.
 
 | Collection | Records |
 | --- | ---: |
 | Character records | 834 |
-| Curated character records | 527 |
-| Newly expanded bilingual dossiers (included above) | 144 |
+| Curated character records (subset) | 527 |
+| Expanded bilingual dossiers (subset) | 144 |
 | Worlds and realms | 46 |
-| Character variants and power states | 146 |
-| World lore | 114 |
+| Variants and power states | 146 |
+| World lore entries | 114 |
 | Character relationships | 317 |
 | Works and comic events | 142 |
 
-The corpus is still incomplete. The observed Marvel official directory contained 2,897 entries; 444 entries have been checked and recorded as verified directory entries. Character dossiers may be summaries or pending research. English translations are not complete for all existing character/work descriptions. Unassessed variants are not assigned arbitrary power tiers.
+The dataset is still growing. The observed official Marvel directory contained 2,897 entries; 444 directory entries had been checked and recorded as verified at the time of the export. This is **not** a complete catalog of every Marvel character, comic issue, or alternate universe. Some descriptions and English translations remain incomplete.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Scheduled run or main-branch push or manual trigger] --> B[GitHub Actions]
+    B --> C[Python unit tests]
+    C --> D[Daily source synchronization]
+    E[Marvel RSS] --> D
+    F[Wikidata SPARQL] --> D
+    G[Previous discovery snapshot] --> D
+    D --> H[Versioned JSON and JavaScript snapshot]
+    H --> I[Commit generated changes to main]
+    I --> J[Build static Pages artifact]
+    K[Curated encyclopedia and bilingual frontend] --> J
+    J --> L[GitHub Pages]
+    L --> M[Browser: atlas and daily updates]
+```
+
+The application has two distinct data layers:
+
+| Layer | Purpose |
+| --- | --- |
+| Curated encyclopedia | Editorially curated character dossiers, timelines, universe classifications, relations, lore, and editorial power tiers. |
+| Discovery index | Automatically collected, source-linked candidate records and announcements for further research. |
+
+The discovery index does not overwrite the curated encyclopedia or automatically infer canonical biographies, relationships, or rankings.
+
+## Technology stack
+
+| Component | Technology |
+| --- | --- |
+| Frontend | HTML5, CSS3, vanilla JavaScript |
+| Visualization | Canvas-based relationship graph |
+| Client-side storage | Browser localStorage |
+| Knowledge representation | Structured JavaScript datasets, stable record IDs |
+| Discovery sources | Marvel RSS, Wikidata Query Service (SPARQL) |
+| Data pipeline | Python 3.12, standard library |
+| Automated tests | Python unittest |
+| CI/CD and scheduling | GitHub Actions |
+| Hosting | GitHub Pages |
+
+No application backend, database server, paid API, or API key is required for the current implementation.
+
+## Daily update pipeline
+
+The workflow is configured in [`marvel-daily.yml`](.github/workflows/marvel-daily.yml).
+
+| Trigger | Behavior |
+| --- | --- |
+| Daily schedule | 00:17 UTC / 08:17 Taipei time |
+| Push to `main` | Synchronize sources, test, and publish |
+| Manual dispatch | Run the same workflow on demand |
+
+Each run is designed to:
+
+1. Check out the latest main-branch source and run unit tests.
+2. Retrieve official RSS announcements and scoped Wikidata records.
+3. Compare incoming records against the previous discovery snapshot using source-specific stable identifiers.
+4. Mark new or changed records without classifying the initial baseline as newly released content.
+5. Preserve previous records if a source fails, and record source coverage/status.
+6. Generate JSON and JavaScript snapshots and commit changes when necessary.
+7. Build an allowlisted static website artifact and deploy it directly through GitHub Pages.
+
+### Data sources
+
+| Source | Information used | Scope and limitations |
+| --- | --- | --- |
+| [Marvel RSS](https://www.marvel.com/rss/feed) | Announcement headlines, dates, and links | Only items available through the feed; not full articles. |
+| [Wikidata Query Service](https://query.wikidata.org/) | Movies, television series, comics, and fictional-character metadata | Scoped queries, source identifiers, multilingual labels, short descriptions, and available dates. Not a complete official catalog. |
+| [Marvel character directory](https://www.marvel.com/characters) | Reference for editorial research and profile verification | Used for curated research; not exhaustively synchronized by the daily workflow. |
+
+Records retain source links for verification. A discovered or updated record does not necessarily represent a new release: changes can also come from revised metadata, newly indexed older works, or community edits. Source dates are not automatically treated as in-universe chronology or official release dates.
+
+External service interruptions, incomplete records, query limits, and scheduling delays can affect the daily results. Check the workflow logs and individual source statuses before treating the absence of updates as evidence that nothing new was announced.
 
 ## Run locally
 
-No package installation, API key, server-side application or database is required. Open `index.html` in a browser, or run a local development server from this directory:
+### Prerequisites
+
+- Git
+- Python 3 (Python 3.12 recommended to match the CI environment)
+- A modern web browser
+
+Clone the repository and start a local static server:
 
 ```bash
+git clone https://github.com/Athenahhw/multiverse-atlas.git
+cd multiverse-atlas
 python3 -m http.server 8000
 ```
 
-Then visit [http://localhost:8000](http://localhost:8000). Internet access is optional for the core static corpus, but Google Fonts, referenced reading links and other external sites require connectivity. The site uses relative asset paths and hash navigation; it works in a repository subdirectory.
+Open [http://localhost:8000](http://localhost:8000) in your browser. The daily discovery page is at [http://localhost:8000/#updates](http://localhost:8000/#updates).
 
-## Deploy to GitHub Pages
+The static encyclopedia can run without network access. Fonts, external reading links, and live data synchronization require an internet connection.
 
-1. Create a new **public** repository, e.g. `multiverse-atlas`, on GitHub. If creating it for the first time, do not initialize with a README because this package already contains one.
-2. Extract the ZIP, then upload the **contents** of its `multiverse-atlas` directory to the repository root. Make sure `index.html` is directly at the root, rather than in a nested folder. Include hidden files (`.nojekyll`, `.gitignore`) when using Git.
-3. Commit the files on the `main` branch.
-4. Open the repository's **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/(root)`, then **Save**.
-5. After deployment succeeds, GitHub Pages provides the public URL, normally `https://<username>.github.io/multiverse-atlas/`.
+### Tests and manual data synchronization
 
-Official GitHub documentation: [Configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-
-### Deploy from the terminal (macOS/Linux)
-
-From inside the extracted `multiverse-atlas` directory:
+Run the updater's unit tests:
 
 ```bash
-git init
-git add .
-git commit -m "Initial Multiverse Atlas release"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/multiverse-atlas.git
-git push -u origin main
+python3 -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username and ensure that the repository already exists. Configure Pages as described above. If uploading to an existing repository, use its existing Git checkout and commit the copied files rather than running `git init` again.
+Run a live synchronization locally when source access is available:
+
+```bash
+python3 scripts/sync_marvel.py
+```
+
+Build the static deployment artifact:
+
+```bash
+python3 scripts/build_pages.py
+```
+
+The build creates `_site/`. If it already exists, review and remove only that generated directory before rebuilding. Do not commit it to the repository.
+
+## Deployment
+
+The automation release uses **GitHub Actions** as the GitHub Pages publishing source, rather than direct branch-based publishing.
+
+1. Ensure that the project files and automation workflow are committed to `main`.
+2. In the repository, go to **Settings → Pages → Build and deployment**.
+3. Set **Source** to **GitHub Actions**.
+4. Open **Actions → Marvel daily updates and Pages**.
+5. Choose **Run workflow**, select `main`, and start a run.
+6. Confirm that both the update and deploy jobs succeeded. Visit the public site and check its daily-update view.
+
+The workflow can also be triggered and monitored using the GitHub CLI from the local repository:
+
+```bash
+gh workflow run marvel-daily.yml --ref main
+gh run list --workflow marvel-daily.yml --limit 5
+gh run watch
+```
+
+The workflow uses job-level permissions for repository writes and Pages deployment. Generated data is deployed within the same workflow rather than relying on a bot commit to trigger another workflow. Protected-branch rules or organization policies may require additional configuration.
+
+See the [automation guide](README-AUTOMATION.md) for installation steps and troubleshooting, and the [GitHub Pages custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Project structure
 
 ```text
 multiverse-atlas/
-├── index.html               # application shell and navigation
-├── style.css                # comic-inspired responsive design
-├── app.js                   # routing, search, filters, detail views
-├── data.js                  # foundational characters, worlds, works and variants
-├── settings.js              # world lore
-├── profiles.js              # expanded character dossiers, variants and relationships
-├── translations.js          # English data translations
-├── i18n.js                  # bilingual interface and language preference
-├── comic-multiverse.webp    # original generated cover illustration
-├── .nojekyll                # serve the static site without a Jekyll build
-├── .gitignore               # excludes local artifacts and environment files
+├── .github/
+│   └── workflows/
+│       └── marvel-daily.yml     # Scheduled synchronization and deployment
+├── scripts/
+│   ├── sync_marvel.py           # Source retrieval, normalization, and change detection
+│   ├── test_sync.py             # Unit tests for the discovery pipeline
+│   └── build_pages.py           # Static deployment artifact
+├── generated/
+│   ├── atlas-updates.json       # Versioned discovery snapshot
+│   └── atlas-updates.js         # Browser-readable snapshot
+├── index.html                  # Application shell
+├── style.css                   # Comic-inspired responsive layout
+├── app.js                      # Routing, search, filtering, detail views
+├── data.js                     # Core encyclopedia dataset
+├── profiles.js                 # Expanded dossiers, variants, and relations
+├── settings.js                 # World lore
+├── translations.js             # English data translations
+├── i18n.js                      # Language switching and interface translations
+├── live-updates.js             # Daily discovery view
+├── live-updates.css            # Daily discovery styling
+├── comic-multiverse.webp       # Original generated cover illustration
+├── .nojekyll                   # Static Pages configuration
+├── .gitignore
+├── README-AUTOMATION.md
 └── README.md
 ```
 
-**Stack:** HTML5, CSS3, vanilla JavaScript, Canvas (relationship graph), browser localStorage.
+## Maintain the knowledge base
 
-### Maintain the corpus
+The project's automated commits may advance the remote `main` branch. Before editing the project, check for local changes, save them as needed, and synchronize a clean checkout:
 
-Keep stable IDs when editing or adding characters, worlds, variants, and works because records link to one another by ID. Distinguish comics and screen continuities; include both language versions where possible. Reference the relevant original comic issue, series or official profile rather than merely listing a name. Check JavaScript syntax after changing files, and review navigation, filtering and the source references in a browser.
+```bash
+git status
+git pull --ff-only origin main
+```
 
-## Privacy and deployment
+When adding or reviewing encyclopedia records:
 
-This package contains the standalone public-facing static application only. It excludes the original hosted site's Git metadata, hosting configuration, access credentials and browser-local saved items. Favorites, language choices and watched/read progress are stored on each visitor's device, not on GitHub. The repository's source and site content will be public if you deploy to a public GitHub Pages site.
+- Keep stable IDs so references between entities remain valid.
+- Distinguish comics, screen continuities, alternate realities, and individual variants.
+- Cite the relevant original issue, work, or official profile.
+- Add both Chinese and English descriptions where possible.
+- Treat power rankings as editorial interpretations, not official universal measurements.
+- Verify JavaScript syntax, search and filters, references, and navigation before committing.
 
-## Disclaimer and rights
+## Implementation status and roadmap
 
-Multiverse Atlas is a non-commercial, unofficial fan reference and is not affiliated with or endorsed by Marvel or Disney. Marvel-related names, characters, stories and trademarks belong to their respective rights holders. The descriptions are editorial summaries, not official canon rulings. The original generated cover illustration is not official Marvel artwork.
+The static encyclopedia and automation code are implemented. The updater's unit tests and static artifact build were checked locally during packaging; successful live source synchronization and deployment must be confirmed in the repository's Actions runs.
 
-No blanket license for third-party intellectual property is granted. Before making the site public, review the source links, applicable rights and any images or content you add. A disclaimer does not itself grant permission to use someone else's content. No commercial use or official endorsement is implied.
+Planned improvements:
+
+- Expand coverage of lesser-known comic characters, cosmic entities, and alternate versions.
+- Complete missing bilingual descriptions and strengthen issue-level citations.
+- Review automatically discovered records before incorporating them into the curated corpus.
+- Improve continuity-aware timelines and relationship references.
+- Extend automated validation for record integrity and broken references.
+
+## Privacy and rights
+
+Favorites, language preferences, and reading/viewing progress are stored locally in the visitor's browser. There is no project-specific user account or server-side storage. The repository and deployment content are publicly visible; credentials and environment files should never be committed. External links and fonts may connect users to third-party services.
+
+Multiverse Atlas is a non-commercial, unofficial fan project and is not affiliated with or endorsed by Marvel or Disney. All Marvel-related characters, names, stories, and trademarks belong to their respective rights holders. Editorial summaries and power tiers are not official canon rulings. The original generated cover illustration is not official Marvel artwork.
+
+No blanket license for third-party intellectual property is granted. Source attribution does not replace any required permission for reuse.
+
+## Author
+
+[Athenahhw](https://github.com/Athenahhw)
